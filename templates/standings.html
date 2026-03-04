@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Standings - {{ category.name }}</h2>
+<table border="1">
+<tr>
+<th>Pos</th><th>Team</th><th>Played</th><th>Won</th><th>Draw</th><th>Lost</th>
+<th>GF</th><th>GA</th><th>GD</th><th>Points</th>
+</tr>
+{% for t in table %}
+<tr>
+<td>{{ t.position }}</td><td>{{ t.team }}</td><td>{{ t.played }}</td><td>{{ t.won }}</td>
+<td>{{ t.draw }}</td><td>{{ t.lost }}</td><td>{{ t.gf }}</td><td>{{ t.ga }}</td><td>{{ t.gd }}</td><td>{{ t.points }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

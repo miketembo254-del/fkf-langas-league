@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>League Table - All Categories (Live)</h1>
+<div id="tables-container"></div>
+
+<script>
+async function fetchStandings() {
+    const res = await fetch('{{ url_for("api_standings") }}');
+    const data = await res.json();
+    const container = document.getElementById('tables-container');
+    container.innerHTML = '';
+
+    for (const [cat_name, table] of Object.entries(data)) {
+        const catTitle = document.createElement('h2');
+        catTitle.textContent = cat_name;
+        container.appendChild(catTitle);
+
+        const tableEl = document.createElement('table');
+        tableEl.border = '1';
+        tableEl.innerHTML = `
+            <tr>
+                <th>Pos</th><th>Team</th><th>Played</th><th>Won</th>
+                <th>Draw</th><th>Lost</th><th>GF</th><th>GA</th>
+                <th>GD</th><th>Points</th>
+            </tr>
+        `;
+        for (const t of table) {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${t.position}</td>
+                <td>${t.team}</td>
+                <td>${t.played}</td>
+                <td>${t.won}</td>
+                <td>${t.draw}</td>
+                <td>${t.lost}</td>
+                <td>${t.gf}</td>
+                <td>${t.ga}</td>
+                <td>${t.gd}</td>
+                <td>${t.points}</td>
+            `;
+            tableEl.appendChild(row);
+        }
+        container.appendChild(tableEl);
+        container.appendChild(document.createElement('br'));
+    }
+}
+
+// Initial fetch
+fetchStandings();
+// Refresh every 5 seconds
+setInterval(fetchStandings, 5000);
+</script>
+{% endblock %}

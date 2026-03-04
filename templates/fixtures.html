@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Fixtures - {{ category.name }}</h2>
+<table border="1">
+<tr><th>Home</th><th>Away</th><th>Score</th><th>Action</th></tr>
+{% for f in fixtures %}
+<tr>
+<td>{{ f.home_team.name }}</td>
+<td>{{ f.away_team.name }}</td>
+<td>{% if f.played %}{{ f.home_score }} - {{ f.away_score }}{% else %}-{% endif %}</td>
+<td>
+    {% if not f.played %}
+        <a href="{{ url_for('record_result', fixture_id=f.id) }}">Record Result</a>
+    {% endif %}
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

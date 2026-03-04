@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Register {{ category_name }} Team</h2>
+<form method="POST">
+    <label>Team Name:</label><br>
+    <input type="text" name="team_name" required><br><br>
+    <button type="submit">Register Team</button>
+</form>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>FKF Langas Ward Youth League</h1>
+{% for category in categories %}
+<h2>{{ category.name }}</h2>
+{% if category.teams %}
+<ul>
+    {% for team in category.teams %}
+    <li>{{ team.name }} ({{ team.players|length }} players)</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>No teams registered yet.</p>
+{% endif %}
+{% endfor %}
+{% endblock %}

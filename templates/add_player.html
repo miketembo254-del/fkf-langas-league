@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Player</title>
+</head>
+<body>
+
+<h2>Add Player</h2>
+
+<form method="POST">
+    <label>Player Name:</label><br>
+    <input type="text" name="player_name" required><br><br>
+
+    <label>Position:</label><br>
+    <input type="text" name="position"><br><br>
+
+    <label>Team:</label><br>
+    <select name="team_id" required>
+        {% for team in teams %}
+            <option value="{{ team.id }}">{{ team.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit">Add Player</button>
+</form>
+
+<br>
+<a href="/dashboard">Back</a>
+
+</body>
+</html>

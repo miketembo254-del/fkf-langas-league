@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ team.name }} Dashboard - {{ category.name }}</h1>
+
+<h3>Your Fixtures</h3>
+<table border="1" class="fixtures-table">
+<tr><th>Home</th><th>Away</th><th>Score</th><th>Update</th></tr>
+{% for f in fixtures %}
+<tr data-id="{{ f.id }}">
+<td>{{ f.home_team.name }}</td>
+<td>{{ f.away_team.name }}</td>
+<td class="score">{% if f.played %}{{ f.home_score }} - {{ f.away_score }}{% else %}-{% endif %}</td>
+<td>
+    <input type="number" class="home_score" placeholder="Home" min="0">
+    <input type="number" class="away_score" placeholder="Away" min="0">
+    <button class="update-btn">Update</button>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+<h3>Standings</h3>
+<div class="standings-container"></div>
+
+<script>
+// Fetch standings only for this category
+async function fetchStandings() {
+    const res = await fetch(`/api/standings/${category.id || category.name}`);
+    const data = await res.json();
+    const container = document.querySelector('.standings-container');
+    container.innerHTML = '';
+
+    const tableEl = document.createElement('table');
+    tableEl.border = '1';
+    tableEl.innerHTML = `
+        <tr>
+            <th>Pos</th><th>Team</th><th>Played</th><th>Won</th>
+            <th>Draw</th><th>Lost</th><th>GF</th><th>GA</th>
+            <th>GD</th><th>Points</th>
+        </tr>
+    `;
+    for (const t of data) {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${t.position}</td>
+            <td>${t.team}</td>
+            <td>${t.played}</td>
+            <td>${t.won}</td>
+            <td>${t.draw}</td>
+            <td>${t.lost}</td>
+            <td>${t.gf}</td>
+            <td>${t.ga}</td>
+            <td>${t.gd}</td>
+            <td>${t.points}</td>
+        `;
+        tableEl.appendChild(row);
+    }
+    container.appendChild(tableEl);
+}
+
+// Update fixture result via AJAX (only allowed matches)
+document.querySelectorAll('.update-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const row = btn.closest('tr');
+        const fixtureId = row.getAttribute('data-id');
+        const homeScore = row.querySelector('.home_score').value;
+        const awayScore = row.querySelector('.away_score').value;
+
+        const res = await fetch(`/api/update_result/${fixtureId}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ home_score: homeScore, away_score: awayScore })
+        });
+        const result = await res.json();
+        if (result.status === 'success') {
+            row.querySelector('.score').textContent = `${homeScore} - ${awayScore}`;
+            fetchStandings();
+        } else {
+            alert(result.message);
+        }
+    });
+});
+
+// Initial load
+fetchStandings();
+setInterval(fetchStandings, 5000);
+</script>
+{% endblock %}

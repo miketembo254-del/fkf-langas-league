@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Team</title>
+</head>
+<body>
+
+<h2>Register New Team</h2>
+
+<form method="POST">
+    <label>Team Name:</label><br>
+    <input type="text" name="team_name" required><br><br>
+
+    <label>Category:</label><br>
+    <select name="category" required>
+        {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <h3>Team Manager Login</h3>
+
+    <label>Username:</label><br>
+    <input type="text" name="username" required><br><br>
+
+    <label>Password:</label><br>
+    <input type="password" name="password" required><br><br>
+
+    <button type="submit">Register Team</button>
+</form>
+
+<br>
+<a href="/dashboard">Back</a>
+
+</body>
+</html>

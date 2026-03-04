@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Dashboard</title>
+</head>
+<body>
+
+<h2>{{ team.name }} Dashboard</h2>
+
+<a href="/add_player">Add Player</a> |
+<a href="/logout">Logout</a>
+
+<hr>
+
+<h3>Players</h3>
+
+<ul>
+{% for player in team.players %}
+    <li>{{ player.name }} - {{ player.position }}</li>
+{% endfor %}
+</ul>
+
+</body>
+</html>

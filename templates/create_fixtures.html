@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Fixture</title>
+</head>
+<body>
+
+<h2>Create Fixture</h2>
+
+<form method="POST">
+    <label>Category:</label><br>
+    <select name="category" required>
+        {% for category in categories %}
+            <option value="{{ category.id }}">{{ category.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Home Team:</label><br>
+    <select name="home_team" required>
+        {% for team in teams %}
+            <option value="{{ team.id }}">{{ team.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Away Team:</label><br>
+    <select name="away_team" required>
+        {% for team in teams %}
+            <option value="{{ team.id }}">{{ team.name }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit">Create Fixture</button>
+</form>
+
+<br>
+<a href="/dashboard">Back</a>
+
+</body>
+</html>
